@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Turgus — Skelbimų portalas</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        :root {
+            --dark: #06140d;
+            --dark2: #0b2115;
+            --green: #16a34a;
+            --green2: #22c55e;
+            --light: #86efac;
+            --text: #f0fdf4;
+            --muted: #9ca3af;
+            --card: #0d2618;
+            --border: rgba(134,239,172,.12);
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 20% 0%, rgba(34,197,94,.16), transparent 35%),
+                radial-gradient(circle at 90% 10%, rgba(22,163,74,.12), transparent 30%),
+                var(--dark);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6,20,13,.86);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 17px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--green2), var(--green));
+            color: #03200d;
+            box-shadow: 0 0 30px rgba(34,197,94,.25);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-btn {
+            color: #d1fae5;
+            background: transparent;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .nav-btn:hover {
+            background: rgba(34,197,94,.08);
+        }
+
+        .sell-btn {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #03130a;
+            font-weight: 800;
+            padding: 11px 18px;
+            border-radius: 11px;
+            box-shadow: 0 7px 25px rgba(34,197,94,.18);
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 0 25px;
+        }
+
+        .hero {
+            padding: 80px 0 55px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 13px;
+            border: 1px solid rgba(134,239,172,.2);
+            background: rgba(34,197,94,.07);
+            color: #86efac;
+            border-radius: 999px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 78px);
+            line-height: .95;
+            letter-spacing: -4px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #22c55e;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 18px;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+        .search {
+            max-width: 800px;
+            margin: 35px auto 0;
+            display: flex;
+            gap: 10px;
+            background: rgba(13,38,24,.85);
+            border: 1px solid var(--border);
+            padding: 8px;
+            border-radius: 16px;
+        }
+
+        .search input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 13px;
+            font-size: 15px;
+        }
+
+        .search button {
+            background: var(--green);
+            color: #03130a;
+            font-weight: 800;
+            padding: 0 25px;
+            border-radius: 11px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 30px 0 20px;
+        }
+
+        .section-title h2 {
+            font-size: 25px;
+        }
+
+        .section-title span {
+            color: #86efac;
+            font-size: 14px;
+        }
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .category {
+            white-space: nowrap;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: #d1fae5;
+            padding: 11px 17px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .category:hover {
+            border-color: rgba(34,197,94,.4);
+            background: rgba(34,197,94,.08);
+        }
+
+        .listings {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            padding-bottom: 70px;
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(13,38,24,.96), rgba(8,27,16,.96));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: .25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(34,197,94,.35);
+            box-shadow: 0 20px 50px rgba(0,0,0,.25);
+        }
+
+        .card-image {
+            height: 210px;
+            background: #102b1b;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-image {
+            height: 100%;
+            display: grid;
+            place-items: center;
+            color: #6b7280;
+            font-size: 45px;
+        }
+
+        .price {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(3,19,10,.88);
+            backdrop-filter: blur(8px);
+            padding: 8px 11px;
+            border-radius: 9px;
+            color: #86efac;
+            font-weight: 900;
+        }
+
+        .card-content {
+            padding: 16px;
+        }
+
+        .card-content h3 {
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .description {
+            color: #9ca3af;
+            font-size: 13px;
+            line-height: 1.5;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .seller {
+            margin-top: 15px;
+            padding-top: 13px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .seller-name {
+            color: #86efac;
+            font-size: 13px;
+        }
+
+        .message-small {
+            background: rgba(34,197,94,.1);
+            color: #86efac;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 35px 0;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.7);
+            backdrop-filter: blur(8px);
+            z-index: 500;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal {
+            max-width: 520px;
+            margin: 70px auto;
+            background: #0b2115;
+            border: 1px solid rgba(134,239,172,.15);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 30px 100px rgba(0,0,0,.5);
+        }
+
+        .modal h2 {
+            margin-bottom: 20px;
+        }
+
+        .close {
+            float: right;
+            background: rgba(255,255,255,.06);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 9px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #bbf7d0;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: #07180e;
+            border: 1px solid rgba(134,239,172,.12);
+            outline: none;
+            color: white;
+            padding: 13px;
+            border-radius: 10px;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #22c55e;
+        }
+
+        .main-submit {
+            width: 100%;
+            padding: 14px;
+            border-radius: 11px;
+            background: linear-gradient(135deg,#22c55e,#16a34a);
+            color: #03130a;
+            font-weight: 900;
+            font-size: 15px;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 15px;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        .auth-switch span {
+            color: #86efac;
+            cursor: pointer;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-email {
+            color: #86efac;
+            font-size: 13px;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .image-preview {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .image-preview img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 9px;
+        }
+
+        .chat-box {
+            height: 330px;
+            background: #06140d;
+            border-radius: 12px;
+            padding: 15px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+        }
+
+        .chat-message {
+            background: #102b1b;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            max-width: 80%;
+        }
+
+        .chat-message.mine {
+            margin-left: auto;
+            background: #166534;
+        }
+
+        .chat-time {
+            color: #6b7280;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: #07180e;
+            border: 1px solid var(--border);
+            color: white;
+            border-radius: 10px;
+            padding: 12px;
+            outline: none;
+        }
+
+        .chat-input button {
+            background: #22c55e;
+            padding: 0 18px;
+            border-radius: 10px;
+            font-weight: 800;
+        }
+
+        @media(max-width: 1000px) {
+            .listings {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width: 750px) {
+            nav .nav-btn {
+                display: none;
+            }
+
+            .user-email {
+                display: none;
+            }
+
+            .listings {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .search button {
+                padding: 0 16px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .listings {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 13px 15px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .sell-btn {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">T</div>
+            TURGUS
+        </div>
+
+        <nav>
+            <button class="nav-btn" onclick="scrollToListings()">Skelbimai</button>
+            <button class="nav-btn" onclick="openAuth()">Prisijungti</button>
+            <button class="sell-btn" onclick="openSell()">+ Įkelti skelbimą</button>
+        </nav>
+
+        <div class="user-area hidden" id="userArea">
+            <span class="user-email" id="userEmail"></span>
+            <button class="nav-btn" onclick="logout()">Atsijungti</button>
+        </div>
+
+    </div>
+</header>
+
+
+<main>
+
+    <section class="hero">
+        <div class="container">
+
+            <div class="badge">
+                🟢 Skelbimų įkėlimas nemokamas
+            </div>
+
+            <h1>
+                Pirk. Parduok.<br>
+                <span>Turgus.</span>
+            </h1>
+
+            <p>
+                Rask norimus daiktus arba lengvai parduok tai,
+                ko tau nebereikia.
+            </p>
+
+            <div class="search">
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Ko ieškai? Pvz. iPhone, dviratis..."
+                    oninput="searchListings()"
+                >
+
+                <button onclick="searchListings()">
+                    Ieškoti
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <section class="container">
+
+        <div class="section-title">
+            <h2>Kategorijos</h2>
+            <span>Pasirink kategoriją</span>
+        </div>
+
+        <div class="categories">
+            <button class="category" onclick="filterCategory('Visi')">🔥 Visi</button>
+            <button class="category" onclick="filterCategory('Elektronika')">📱 Elektronika</button>
+            <button class="category" onclick="filterCategory('Transportas')">🚗 Transportas</button>
+            <button class="category" onclick="filterCategory('Drabužiai')">👕 Drabužiai</button>
+            <button class="category" onclick="filterCategory('Namai')">🏠 Namai</button>
+            <button class="category" onclick="filterCategory('Žaidimai')">🎮 Žaidimai</button>
+            <button class="category" onclick="filterCategory('Kita')">📦 Kita</button>
+        </div>
+
+
+        <div class="section-title" id="listings">
+            <h2>Naujausi skelbimai</h2>
+            <span id="listingCount">0 skelbimų</span>
+        </div>
+
+
+        <div class="listings" id="listingsGrid">
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <div class="container">
+        © 2026 Turgus — Pirk ir parduok paprastai.
+    </div>
+</footer>
+
+
+<!-- AUTH MODAL -->
+
+<div class="modal-bg" id="authModal">
+
+    <div class="modal">
+
+        <button class="close" onclick="closeModal('authModal')">×</button>
+
+        <h2 id="authTitle">Prisijungimas</h2>
+
+        <form onsubmit="handleAuth(event)">
+
+            <div class="form-group">
+                <label>El. paštas</label>
+                <input
+                    id="authEmail"
+                    type="email"
+                    required
+                    placeholder="tavo@email.com"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Slaptažodis</label>
+                <input
+                    id="authPassword"
+                    type="password"
+                    minlength="6"
+                    required
+                    placeholder="••••••••"
+                >
+            </div>
+
+            <button class="main-submit" id="authSubmit">
+                Prisijungti
+            </button>
+
+        </form>
+
+        <div class="auth-switch">
+            Neturi paskyros?
+            <span onclick="toggleAuth()">Registruotis</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SELL MODAL -->
+
+<div class="modal-bg" id="sellModal">
+
+    <div class="modal">
+
+        <button class="close" onclick="closeModal('sellModal')">×</button>
+
+        <h2>Įkelti skelbimą</h2>
+
+        <form onsubmit="createListing(event)">
+
+            <div class="form-group">
+                <label>Daikto pavadinimas</label>
+                <input
+                    id="itemTitle"
+                    type="text"
+                    required
+                    placeholder="Pvz. iPhone 15 Pro"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Kaina (€)</label>
+                <input
+                    id="itemPrice"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    required
+                    placeholder="500"
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Kategorija</label>
+
+                <select id="itemCategory"
+                        style="width:100%;background:#07180e;color:white;border:1px solid rgba(134,239,172,.12);padding:13px;border-radius:10px;">
+
+                    <option>Elektronika</option>
+                    <option>Transportas</option>
+                    <option>Drabužiai</option>
+                    <option>Namai</option>
+                    <option>Žaidimai</option>
+                    <option>Kita</option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Aprašymas</label>
+                <textarea
+                    id="itemDescription"
+                    required
+                    placeholder="Aprašyk parduodamą daiktą..."
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Daikto nuotraukos</label>
+
+                <input
+                    id="itemImages"
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    required
+                    onchange="previewImages(event)"
+                >
+
+                <div class="image-preview" id="imagePreview"></div>
+            </div>
+
+            <button class="main-submit">
+                Įkelti skelbimą nemokamai
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- CHAT MODAL -->
+
+<div class="modal-bg" id="chatModal">
+
+    <div class="modal">
+
+        <button class="close" onclick="closeModal('chatModal')">×</button>
+
+        <h2>💬 Žinutės</h2>
+
+        <div class="chat-box" id="chatMessages">
+        </div>
+
+        <div class="chat-input">
+
+            <input
+                id="messageInput"
+                placeholder="Parašyk žinutę..."
+                onkeydown="if(event.key==='Enter') sendMessage()"
+            >
+
+            <button onclick="sendMessage()">
+                Siųsti
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script type="module">
+
+    /*
+        ==========================================
+        FIREBASE KONFIGŪRACIJA
+        ==========================================
+
+        ČIA ĮKELSI SAVO FIREBASE DUOMENIS.
+    */
+
+    import {
+        initializeApp
+    } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+    import {
+        getAuth,
+        createUserWithEmailAndPassword,
+        signInWithEmailAndPassword,
+        signOut,
+        onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+    import {
+        getFirestore,
+        collection,
+        addDoc,
+        getDocs,
+        query,
+        orderBy,
+        serverTimestamp,
+        where
+    } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+    import {
+        getStorage,
+        ref,
+        uploadBytes,
+        getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-storage.js";
+
+
+    const firebaseConfig = {
+
+        apiKey: "CIA_ĮRAŠYK_FIREBASE_API_KEY",
+        authDomain: "CIA_ĮRAŠYK_PROJECT.firebaseapp.com",
+        projectId: "CIA_ĮRAŠYK_PROJECT_ID",
+        storageBucket: "CIA_ĮRAŠYK_STORAGE_BUCKET",
+        messagingSenderId: "CIA_ĮRAŠYK_SENDER_ID",
+        appId: "CIA_ĮRAŠYK_APP_ID"
+
+    };
+
+
+    const app = initializeApp(firebaseConfig);
+
+    const auth = getAuth(app);
+
+    const db = getFirestore(app);
+
+    const storage = getStorage(app);
+
+
+    let currentUser = null;
+
+    let allListings = [];
+
+    let authRegister = false;
+
+    let activeChatUser = null;
+
+
+    /*
+        AUTH
+    */
+
+    window.openAuth = function() {
+
+        document.getElementById("authModal").style.display = "block";
+
+    };
+
+
+    window.toggleAuth = function() {
+
+        authRegister = !authRegister;
+
+        document.getElementById("authTitle").textContent =
+            authRegister ? "Registracija" : "Prisijungimas";
+
+        document.getElementById("authSubmit").textContent =
+            authRegister ? "Registruotis" : "Prisijungti";
+
+        document.querySelector(".auth-switch").innerHTML =
+            authRegister
+            ? `Jau turi paskyrą? <span onclick="toggleAuth()">Prisijungti</span>`
+            : `Neturi paskyros? <span onclick="toggleAuth()">Registruotis</span>`;
+
+    };
+
+
+    window.handleAuth = async function(event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById("authEmail").value;
+
+        const password =
+            document.getElementById("authPassword").value;
+
+        try {
+
+            if(authRegister) {
+
+                await createUserWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+                alert("Paskyra sukurta!");
+
+            } else {
+
+                await signInWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+            }
+
+            closeModal("authModal");
+
+        } catch(error) {
+
+            alert(error.message);
+
+        }
+
+    };
+
+
+    window.logout = async function() {
+
+        await signOut(auth);
+
+    };
+
+
+    onAuthStateChanged(auth, user => {
+
+        currentUser = user;
+
+        const authButton =
+            document.querySelector("nav .nav-btn");
+
+        const userArea =
+            document.getElementById("userArea");
+
+        if(user) {
+
+            userArea.classList.remove("hidden");
+
+            document.getElementById("userEmail").textContent =
+                user.email;
+
+        } else {
+
+            userArea.classList.add("hidden");
+
+        }
+
+    });
+
+
+    /*
+        SELL
+    */
+
+    window.openSell = function() {
+
+        if(!currentUser) {
+
+            alert("Norėdamas įkelti skelbimą turi prisijungti.");
+
+            openAuth();
+
+            return;
+
+        }
+
+        document.getElementById("sellModal").style.display = "block";
+
+    };
+
+
+    window.createListing = async function(event) {
+
+        event.preventDefault();
+
+        if(!currentUser) {
+
+            alert("Pirmiausia prisijunk.");
+
+            return;
+
+        }
+
+
+        const title =
+            document.getElementById("itemTitle").value;
+
+        const price =
+            Number(document.getElementById("itemPrice").value);
+
+        const category =
+            document.getElementById("itemCategory").value;
+
+        const description =
+            document.getElementById("itemDescription").value;
+
+        const files =
+            document.getElementById("itemImages").files;
+
+
+        if(files.length === 0) {
+
+            alert("Įkelk bent vieną nuotrauką.");
+
+            return;
+
+        }
+
+
+        const imageURLs = [];
+
+
+        try {
+
+            for(const file of files) {
+
+                const imageRef =
+                    ref(
+                        storage,
+                        `listings/${currentUser.uid}/${Date.now()}-${file.name}`
+                    );
+
+                await uploadBytes(imageRef, file);
+
+                const url =
+                    await getDownloadURL(imageRef);
+
+                imageURLs.push(url);
+
+            }
+
+
+            await addDoc(
+                collection(db, "listings"),
+                {
+
+                    title,
+                    price,
+                    category,
+                    description,
+
+                    images: imageURLs,
+
+                    sellerId: currentUser.uid,
+
+                    sellerEmail: currentUser.email,
+
+                    createdAt: serverTimestamp()
+
+                }
+            );
+
+
+            alert("Skelbimas sėkmingai įkeltas!");
+
+            closeModal("sellModal");
+
+            document.querySelector("#sellModal form").reset();
+
+            document.getElementById("imagePreview").innerHTML = "";
+
+            loadListings();
+
+
+        } catch(error) {
+
+            console.error(error);
+
+            alert("Nepavyko įkelti skelbimo: " + error.message);
+
+        }
+
+    };
+
+
+    /*
+        PREVIEW
+    */
+
+    window.previewImages = function(event) {
+
+        const preview =
+            document.getElementById("imagePreview");
+
+        preview.innerHTML = "";
+
+        [...event.target.files].forEach(file => {
+
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+
+                const img =
+                    document.createElement("img");
+
+                img.src = e.target.result;
+
+                preview.appendChild(img);
+
+            };
+
+            reader.readAsDataURL(file);
+
+        });
+
+    };
+
+
+    /*
+        LOAD LISTINGS
+    */
+
+    async function loadListings() {
+
+        try {
+
+            const q =
+                query(
+                    collection(db, "listings"),
+                    orderBy("createdAt", "desc")
+                );
+
+            const snapshot =
+                await getDocs(q);
+
+            allListings = [];
+
+            snapshot.forEach(doc => {
+
+                allListings.push({
+
+                    id: doc.id,
+                    ...doc.data()
+
+                });
+
+            });
+
+            renderListings(allListings);
+
+        } catch(error) {
+
+            console.error(error);
+
+            /*
+                Jei dar nėra Firestore index'o,
+                bent jau bandome paprastą užklausą.
+            */
+
+            try {
+
+                const snapshot =
+                    await getDocs(
+                        collection(db, "listings")
+                    );
+
+                allListings = [];
+
+                snapshot.forEach(doc => {
+
+                    allListings.push({
+
+                        id: doc.id,
+                        ...doc.data()
+
+                    });
+
+                });
+
+                renderListings(allListings);
+
+            } catch(err) {
+
+                console.error(err);
+
+            }
+
+        }
+
+    }
+
+
+    /*
+        RENDER
+    */
+
+    function renderListings(listings) {
+
+        const grid =
+            document.getElementById("listingsGrid");
+
+        grid.innerHTML = "";
+
+        document.getElementById("listingCount").textContent =
+            listings.length + " skelbimų";
+
+
+        if(listings.length === 0) {
+
+            grid.innerHTML = `
+                <div style="
+                    grid-column:1/-1;
+                    text-align:center;
+                    padding:60px;
+                    color:#6b7280;
+                ">
+                    <div style="font-size:45px">📦</div>
+                    <p>Skelbimų kol kas nėra.</p>
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        listings.forEach(item => {
+
+            const card =
+                document.createElement("div");
+
+            card.className = "card";
+
+
+            const image =
+                item.images && item.images.length
+                ? `<img src="${item.images[0]}" alt="${escapeHTML(item.title)}">`
+                : `<div class="no-image">📦</div>`;
+
+
+            const seller =
+                item.sellerId === currentUser?.uid
+                ? "Tavo skelbimas"
+                : escapeHTML(item.sellerEmail || "Pardavėjas");
+
+
+            card.innerHTML = `
+
+                <div class="card-image">
+
+                    ${image}
+
+                    <div class="price">
+                        €${Number(item.price).toFixed(2)}
+                    </div>
+
+                </div>
+
+                <div class="card-content">
+
+                    <h3>
+                        ${escapeHTML(item.title)}
+                    </h3>
+
+                    <div class="description">
+                        ${escapeHTML(item.description)}
+                    </div>
+
+                    <div class="seller">
+
+                        <span class="seller-name">
+                            ${seller}
+                        </span>
+
+                        ${
+                            item.sellerId !== currentUser?.uid
+                            ?
+                            `<button
+                                class="message-small"
+                                onclick="openChat('${item.sellerId}','${escapeHTML(item.sellerEmail || "")}')">
+                                💬 Parašyti
+                            </button>`
+                            :
+                            ""
+                        }
+
+                    </div>
+
+                </div>
+            `;
+
+
+            grid.appendChild(card);
+
+        });
+
+    }
+
+
+    /*
+        SEARCH
+    */
+
+    window.searchListings = function() {
+
+        const value =
+            document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase()
+            .trim();
+
+
+        const filtered =
+            allListings.filter(item =>
+
+                item.title.toLowerCase().includes(value) ||
+
+                item.description.toLowerCase().includes(value) ||
+
+                item.category.toLowerCase().includes(value)
+
+            );
+
+
+        renderListings(filtered);
+
+    };
+
+
+    /*
+        CATEGORY
+    */
+
+    window.filterCategory = function(category) {
+
+        if(category === "Visi") {
+
+            renderListings(allListings);
+
+            return;
+
+        }
+
+
+        const filtered =
+            allListings.filter(item =>
+                item.category === category
+            );
+
+
+        renderListings(filtered);
+
+    };
+
+
+    /*
+        CHAT
+    */
+
+    window.openChat = async function(userId, email) {
+
+        if(!currentUser) {
+
+            alert("Prisijunk norėdamas rašyti pardavėjui.");
+
+            openAuth();
+
+            return;
+
+        }
+
+
+        if(userId === currentUser.uid) {
+
+            alert("Negali parašyti sau.");
+
+            return;
+
+        }
+
+
+        activeChatUser = userId;
+
+        document.getElementById("chatModal").style.display = "block";
+
+        await loadMessages();
+
+    };
+
+
+    async function loadMessages() {
+
+        const box =
+            document.getElementById("chatMessages");
+
+        box.innerHTML = "";
+
+        try {
+
+            const q =
+                query(
+                    collection(db, "messages"),
+                    where("participants", "array-contains", currentUser.uid),
+                    orderBy("createdAt", "asc")
+                );
+
+
+            const snapshot =
+                await getDocs(q);
+
+
+            snapshot.forEach(doc => {
+
+                const msg = doc.data();
+
+
+                if(
+                    msg.senderId === activeChatUser ||
+                    msg.receiverId === activeChatUser
+                ) {
+
+                    const div =
+                        document.createElement("div");
+
+                    div.className =
+                        "chat-message " +
+                        (
+                            msg.senderId === currentUser.uid
+                            ? "mine"
+                            : ""
+                        );
+
+
+                    div.innerHTML = `
+
+                        <div>
+                            ${escapeHTML(msg.text)}
+                        </div>
+
+                        <div class="chat-time">
+                            ${msg.senderId === currentUser.uid ? "Tu" : "Pardavėjas"}
+                        </div>
+
+                    `;
+
+
+                    box.appendChild(div);
+
+                }
+
+            });
+
+
+            box.scrollTop = box.scrollHeight;
+
+        } catch(error) {
+
+            console.error(error);
+
+        }
+
+    }
+
+
+    window.sendMessage = async function() {
+
+        const input =
+            document.getElementById("messageInput");
+
+        const text =
+            input.value.trim();
+
+
+        if(!text || !activeChatUser) return;
+
+
+        try {
+
+            await addDoc(
+                collection(db, "messages"),
+                {
+
+                    text,
+
+                    senderId: currentUser.uid,
+
+                    receiverId: activeChatUser,
+
+                    participants: [
+                        currentUser.uid,
+                        activeChatUser
+                    ],
+
+                    createdAt: serverTimestamp()
+
+                }
+            );
+
+
+            input.value = "";
+
+            await loadMessages();
+
+        } catch(error) {
+
+            alert(error.message);
+
+        }
+
+    };
+
+
+    /*
+        UTILITY
+    */
+
+    window.closeModal = function(id) {
+
+        document.getElementById(id).style.display = "none";
+
+    };
+
+
+    window.scrollToListings = function() {
+
+        document
+            .getElementById("listings")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    };
+
+
+    function escapeHTML(text) {
+
+        if(!text) return "";
+
+        return text
+            .replaceAll("&","&amp;")
+            .replaceAll("<","&lt;")
+            .replaceAll(">","&gt;")
+            .replaceAll('"',"&quot;")
+            .replaceAll("'","&#039;");
+
+    }
+
+
+    /*
+        START
+    */
+
+    loadListings();
+
+</script>
+
+</body>
+</html>
